@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>KiloTakip</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ── TOP HEADER ─────────────────────────────────────────────────────── -->
+<header class="top-header">
+  <div class="top-header-inner">
+    <div class="logo">
+      <span class="logo-icon">⚖️</span> KiloTakip
+    </div>
+    <div class="header-greeting" id="headerGreeting">Hoş geldin!</div>
+  </div>
+</header>
+
+<!-- ── MAIN ───────────────────────────────────────────────────────────── -->
+<main>
+
+  <!-- ══════════ DASHBOARD ══════════ -->
+  <section id="tab-dashboard" class="tab-section">
+    <div class="container">
+
+      <!-- Selamlama + streak -->
+      <div id="dashGreeting" style="font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:14px"></div>
+
+      <div id="streakBanner" class="streak-banner">
+        <span class="streak-flame">🔥</span>
+        <div class="streak-info">
+          <strong><span id="streakVal">0</span> Günlük Seri</strong>
+          <p id="streakDesc">Bugün ilk kaydını yap, serini başlat!</p>
+        </div>
+      </div>
+
+      <!-- Motivasyon sözü -->
+      <div class="quote-card" style="margin-bottom:14px">
+        <div class="quote-badge">✨ Günün Motivasyonu</div>
+        <div class="quote-text" id="quoteText">Yükleniyor...</div>
+        <div class="quote-author" id="quoteAuthor"></div>
+      </div>
+
+      <!-- İpucu -->
+      <div class="tip-card" style="margin-bottom:14px">
+        <span class="tip-emoji">💡</span>
+        <div>
+          <div class="tip-label">Günün Sağlık İpucu</div>
+          <div class="tip-text" id="tipText"></div>
+        </div>
+      </div>
+
+      <!-- Stat boxes -->
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="sb-val" id="dashKilo">—</div>
+          <div class="sb-lbl">Güncel Kilo</div>
+          <div class="sb-sub sb-gray" id="dashDiff">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="sb-val" id="dashHedef">—</div>
+          <div class="sb-lbl">Hedef Kilo</div>
+          <div class="sb-sub sb-gray" id="dashKalan">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="sb-val" id="dashGiris">0</div>
+          <div class="sb-lbl">Toplam Kayıt</div>
+          <div class="sb-sub sb-gray" id="dashGirisSub">—</div>
+        </div>
+      </div>
+
+      <!-- BMI -->
+      <div class="card" style="margin-top:14px">
+        <div class="card-title">📊 Vücut Kitle İndeksi (BMI)</div>
+        <div class="bmi-compact">
+          <div>
+            <div class="bmi-number" id="dashBmiVal">—</div>
+            <span class="bmi-badge" id="dashBmiCat"></span>
+          </div>
+          <div style="flex:1;font-size:0.78rem;color:var(--text-muted);line-height:1.6">
+            BMI = kg ÷ boy²<br>
+            Normal aralık: <strong>18.5 – 24.9</strong>
+          </div>
+        </div>
+        <div class="bmi-bar-wrap">
+          <div class="bmi-bar">
+            <div class="bmi-needle" id="dashBmiNeedle" style="left:50%"></div>
+          </div>
+          <div class="bmi-scale-labels">
+            <span>Zayıf</span><span>Normal</span><span>Fazla</span><span>Obez</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Goal ring -->
+      <div class="card" style="margin-top:14px">
+        <div class="card-title">🎯 Hedefe İlerleme</div>
+        <div id="goalRingSection"></div>
+      </div>
+
+      <!-- Consistency -->
+      <div class="card" style="margin-top:14px">
+        <div class="card-title">📅 30 Günlük Tutarlılık</div>
+        <div class="consist-grid" id="consistGrid"></div>
+        <div style="font-size:0.75rem;color:var(--text-muted);margin-top:8px" id="consistLabel"></div>
+        <div style="display:flex;gap:12px;font-size:0.72rem;color:var(--text-muted);margin-top:6px">
+          <span><span style="display:inline-block;width:10px;height:10px;background:var(--primary);border-radius:2px;margin-right:4px;vertical-align:middle"></span>Kayıt var</span>
+          <span><span style="display:inline-block;width:10px;height:10px;background:var(--border);border-radius:2px;margin-right:4px;vertical-align:middle"></span>Kayıt yok</span>
+        </div>
+      </div>
+
+      <!-- Snack preview -->
+      <div class="card" style="margin-top:14px;margin-bottom:8px">
+        <div class="card-title" style="justify-content:space-between">
+          🥗 Bugünün Atıştırmalık Önerileri
+          <button onclick="switchTab('atistirma')" style="font-size:0.75rem;color:var(--primary);background:none;border:none;cursor:pointer;font-weight:700;padding:0">Tümü →</button>
+        </div>
+        <div class="snack-preview" id="snackPreview"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════ GİRİŞ ══════════ -->
+  <section id="tab-giris" class="tab-section">
+    <div class="container">
+      <div class="page-title">Kayıt & Ayarlar</div>
+      <div class="page-sub">Kilo girişi yap, hedeflerini ve bilgilerini güncelle</div>
+
+      <!-- Hızlı giriş -->
+      <div class="card">
+        <div class="card-title">⚖️ Kilo Girişi</div>
+        <form id="detailForm">
+          <div class="form-group">
+            <label class="form-label">Tarih</label>
+            <input type="date" id="detailTarih" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Kilo (kg)</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" onclick="(function(){var i=document.getElementById('detailKilo');i.value=Math.max(20,+(parseFloat(i.value||70)-0.1).toFixed(1))})()">−</button>
+              <input type="number" id="detailKilo" class="stepper-input" placeholder="70.0" step="0.1" min="20" max="300" />
+              <span class="stepper-unit">kg</span>
+              <button type="button" class="stepper-btn" onclick="(function(){var i=document.getElementById('detailKilo');i.value=+(parseFloat(i.value||70)+0.1).toFixed(1)})()">+</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Not (isteğe bağlı)</label>
+            <textarea id="detailNot" class="form-textarea" placeholder="Bugün nasıl hissettiniz?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">💾 Kaydet</button>
+        </form>
+      </div>
+
+      <!-- Ayarlar -->
+      <div class="card" style="margin-top:14px">
+        <div class="card-title">⚙️ Profil & Ayarlar</div>
+        <form id="settingsForm">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Adınız</label>
+              <input type="text" id="sAd" class="form-input" placeholder="Adınız" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Boy (cm)</label>
+              <input type="number" id="sBoy" class="form-input" placeholder="170" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Başlangıç Kilosu (kg)</label>
+              <input type="number" id="sStart" class="form-input" placeholder="80" step="0.1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Hedef Kilo (kg)</label>
+              <input type="number" id="sHedef" class="form-input" placeholder="65" step="0.1" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Ayarları Kaydet</button>
+        </form>
+      </div>
+
+      <!-- Su takibi -->
+      <div class="card" style="margin-top:14px">
+        <div class="card-title">💧 Günlük Su Takibi</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <span style="font-size:1.4rem">💧</span>
+          <span style="font-weight:700"><span id="waterCount">0</span> / 8 bardak</span>
+        </div>
+        <div class="water-row">
+          <button class="w-glass" title="1">🥛</button>
+          <button class="w-glass" title="2">🥛</button>
+          <button class="w-glass" title="3">🥛</button>
+          <button class="w-glass" title="4">🥛</button>
+          <button class="w-glass" title="5">🥛</button>
+          <button class="w-glass" title="6">🥛</button>
+          <button class="w-glass" title="7">🥛</button>
+          <button class="w-glass" title="8">🥛</button>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="waterProg" style="width:0%"></div>
+        </div>
+        <div class="water-label" style="margin-top:8px">Günlük 2 litre (8 bardak) hedefleniyor</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════ GRAFİK ══════════ -->
+  <section id="tab-grafik" class="tab-section">
+    <div class="container">
+      <div class="page-title">Kilo Grafiği</div>
+      <div class="page-sub">Zaman içindeki değişimini takip et</div>
+
+      <div class="card">
+        <div class="filter-row">
+          <button class="filter-pill" data-period="7">7 Gün</button>
+          <button class="filter-pill active" data-period="30">30 Gün</button>
+          <button class="filter-pill" data-period="90">3 Ay</button>
+          <button class="filter-pill" data-period="180">6 Ay</button>
+          <button class="filter-pill" data-period="all">Tümü</button>
+        </div>
+
+        <div style="position:relative">
+          <div class="chart-wrapper">
+            <canvas id="weightChart"></canvas>
+          </div>
+          <div id="chartEmpty" class="empty" style="display:none;position:absolute;inset:0;justify-content:center;align-items:center;flex-direction:column">
+            <div class="empty-icon">📊</div>
+            <p>Bu aralıkta yeterli veri yok.<br>En az 2 kayıt gerekli.</p>
+          </div>
+        </div>
+
+        <div class="chart-legend">
+          <span><span class="legend-dot" style="background:#22c55e"></span>Gerçek Kilo</span>
+          <span><span class="legend-dot" style="background:#2563eb"></span>Hareketli Ort.</span>
+          <span><span class="legend-dot" style="background:#dc2626"></span>Hedef (varsa)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ GEÇMİŞ ══════════ -->
+  <section id="tab-gecmis" class="tab-section">
+    <div class="container">
+      <div class="page-title">Kilo Geçmişi</div>
+      <div class="page-sub">Tüm kayıtlarını görüntüle ve yönet</div>
+
+      <div class="summary-strip" id="histSummary" style="display:none">
+        <div class="ss-card"><div class="ss-val" id="histMin">—</div><div class="ss-lbl">En Düşük</div></div>
+        <div class="ss-card"><div class="ss-val" id="histMax">—</div><div class="ss-lbl">En Yüksek</div></div>
+        <div class="ss-card"><div class="ss-val" id="histAvg">—</div><div class="ss-lbl">Ortalama</div></div>
+      </div>
+
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Tarih</th>
+                <th>Kilo</th>
+                <th>Değişim</th>
+                <th>Not</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr class="no-data"><td colspan="5">Henüz kayıt yok.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ ATIŞTIRMALIK ══════════ -->
+  <section id="tab-atistirma" class="tab-section">
+    <div class="container">
+      <div class="page-title">Atıştırmalık Önerileri</div>
+      <div class="page-sub">⭐ = Bugünün 3 özel önerisi</div>
+
+      <div class="filter-row" style="margin-bottom:16px">
+        <button class="filter-pill active" data-kat="hepsi">Tümü</button>
+        <button class="filter-pill" data-kat="meyve">🍎 Meyve</button>
+        <button class="filter-pill" data-kat="protein">💪 Protein</button>
+        <button class="filter-pill" data-kat="tahil">🌾 Tahıl</button>
+        <button class="filter-pill" data-kat="içecek">🍵 İçecek</button>
+      </div>
+
+      <div class="snack-grid" id="snackGrid"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ BESİNLER ══════════ -->
+  <section id="tab-besinler" class="tab-section">
+    <div class="container">
+      <div class="page-title">Besin Bilgileri</div>
+      <div class="page-sub">100g başına besin değerleri</div>
+
+      <div class="nutri-search-bar">
+        <input type="search" id="nutSearch" class="form-input" placeholder="🔍 Besin ara..." />
+        <select id="nutKat" class="form-select"></select>
+      </div>
+
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Besin</th>
+                <th>Kat.</th>
+                <th>kcal</th>
+                <th>Protein</th>
+                <th>Karb.</th>
+                <th>Yağ</th>
+              </tr>
+            </thead>
+            <tbody id="nutBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Makro açıklamaları -->
+      <div class="macro-cards">
+        <div class="macro-card">
+          <div class="mc-icon">🥩</div>
+          <div class="mc-name" style="color:#7c3aed">Protein</div>
+          <div class="mc-text">Kas yapımı & onarım. 1g = 4 kcal. Vücut ağırlığının 0.8–2g/kg'ı.</div>
+        </div>
+        <div class="macro-card">
+          <div class="mc-icon">🌾</div>
+          <div class="mc-name" style="color:#b45309">Karbonhidrat</div>
+          <div class="mc-text">Beyin & kas yakıtı. 1g = 4 kcal. Kompleks karbonhidratı tercih et.</div>
+        </div>
+        <div class="macro-card">
+          <div class="mc-icon">🫒</div>
+          <div class="mc-name" style="color:#be185d">Yağ</div>
+          <div class="mc-text">Hormon & vitamin emilimi. 1g = 9 kcal. Doymamış yağlar tercihli.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── FAB ─────────────────────────────────────────────────────────────── -->
+<button class="fab" id="fabBtn" title="Hızlı Kilo Ekle">+</button>
+
+<!-- ── FAB MODAL ──────────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="fabOverlay">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">⚡ Hızlı Kilo Girişi</div>
+    <form id="fabForm">
+      <div class="form-group">
+        <label class="form-label">Tarih</label>
+        <input type="date" id="fabTarih" class="form-input" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Kilo (kg)</label>
+        <div class="stepper">
+          <button type="button" class="stepper-btn" onclick="stepKilo(-0.1)">−</button>
+          <input type="number" id="fabKilo" class="stepper-input" placeholder="70.0" step="0.1" min="20" max="300" />
+          <span class="stepper-unit">kg</span>
+          <button type="button" class="stepper-btn" onclick="stepKilo(+0.1)">+</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:4px">
+        <button type="button" class="btn btn-outline btn-full" onclick="closeFAB()">İptal</button>
+        <button type="submit" class="btn btn-primary btn-full">💾 Kaydet</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ── BOTTOM NAV ──────────────────────────────────────────────────────── -->
+<nav class="bottom-nav">
+  <button class="bnav-btn" data-tab="dashboard">
+    <span class="bnav-icon">🏠</span>
+    <span class="bnav-label">Ana Sayfa</span>
+  </button>
+  <button class="bnav-btn" data-tab="giris">
+    <span class="bnav-icon">✏️</span>
+    <span class="bnav-label">Giriş</span>
+  </button>
+  <button class="bnav-btn" data-tab="grafik">
+    <span class="bnav-icon">📈</span>
+    <span class="bnav-label">Grafik</span>
+  </button>
+  <button class="bnav-btn" data-tab="gecmis">
+    <span class="bnav-icon">📋</span>
+    <span class="bnav-label">Geçmiş</span>
+  </button>
+  <button class="bnav-btn" data-tab="atistirma">
+    <span class="bnav-icon">🥗</span>
+    <span class="bnav-label">Öneri</span>
+  </button>
+  <button class="bnav-btn" data-tab="besinler">
+    <span class="bnav-icon">🥦</span>
+    <span class="bnav-label">Besin</span>
+  </button>
+</nav>
+
+<!-- ── TOAST ─────────────────────────────────────────────────────────── -->
+<div class="toast-box" id="toastBox"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

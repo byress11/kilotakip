@@ -1,0 +1,281 @@
+const MOTIVASYON_SOZLERI = [
+  { soz: "Her büyük yolculuk küçük bir adımla başlar.", yazar: "Lao Tzu" },
+  { soz: "Başarı, her gün tekrarlanan küçük çabaların toplamıdır.", yazar: "Robert Collier" },
+  { soz: "Bedenim bir tapınak; ona saygıyla davranıyorum.", yazar: "Anonim" },
+  { soz: "Kendine inan. Her şey mümkün.", yazar: "Anonim" },
+  { soz: "Bir yıl sonra keşke bugün başlasaydım diyeceksin.", yazar: "Anonim" },
+  { soz: "Değişim acı verir, ama büyüme daha güçlü kılar.", yazar: "Anonim" },
+  { soz: "Sağlıklı olmak bir hediye, ona sahip çık.", yazar: "Anonim" },
+  { soz: "Mükemmel olmak zorunda değilsin, sadece devam et.", yazar: "Anonim" },
+  { soz: "Disiplin, motivasyon bittiğinde devreye girer.", yazar: "Anonim" },
+  { soz: "Dünün en iyi anından daha iyi olmak için çalış.", yazar: "Anonim" },
+  { soz: "Her gün biraz daha iyi; bir yılda mucizeler yaratırsın.", yazar: "Anonim" },
+  { soz: "Vücudun en iyi projedir.", yazar: "Anonim" },
+  { soz: "Sağlıklı yaşam bir yarış değil, bir yaşam biçimidir.", yazar: "Anonim" },
+  { soz: "Bugün zor, yarın daha güçlü olacaksın.", yazar: "Anonim" },
+  { soz: "İmkânsız diye bir şey yoktur; kelime bile 'im-kân-sız' der.", yazar: "Anonim" },
+  { soz: "Hedefini zihninde tut, ayaklarını yerde.", yazar: "Anonim" },
+  { soz: "Küçük ilerleme de yine ilerlemedir.", yazar: "Anonim" },
+  { soz: "Cesaret, korkuya rağmen devam etmektir.", yazar: "Anonim" },
+  { soz: "Bedenin için yaptığın en küçük şey bile önemlidir.", yazar: "Anonim" },
+  { soz: "Pes etme; başlangıç her zaman zordur.", yazar: "Anonim" },
+  { soz: "Bir adım at, yol görünür olacak.", yazar: "Martin Luther King" },
+  { soz: "Alışkanlıklar karakteri, karakter kaderi şekillendirir.", yazar: "Aristoteles" },
+  { soz: "Sağlık en büyük servet, içerik en büyük hazinedir.", yazar: "Benjamin Franklin" },
+  { soz: "Kendinize karşı nazik olun; ilerleme bir süreçtir.", yazar: "Anonim" },
+  { soz: "Vazgeçmek, en uzun mesafeyi hiç gitmemektir.", yazar: "Anonim" },
+  { soz: "Bugün verdiğin kararlar yarının bedenini şekillendirir.", yazar: "Anonim" },
+  { soz: "Hayal et, inan, başar.", yazar: "Anonim" },
+  { soz: "Güçlü olmak seçimdir; her gün o seçimi yap.", yazar: "Anonim" },
+  { soz: "Hedefin ne kadar uzak olursa olsun, yeter ki yürümeye devam et.", yazar: "Anonim" },
+  { soz: "En iyi zaman şimdi; ikinci en iyi zaman da şimdi.", yazar: "Anonim" },
+  { soz: "Terazi sadece bir sayı gösterir; sen ondan çok daha fazlasısın.", yazar: "Anonim" },
+  { soz: "Süreklilik, sıçramalardan daha güçlüdür.", yazar: "Anonim" },
+  { soz: "Kendinize yatırım yapın; en iyi getiriyi o sağlar.", yazar: "Warren Buffett" }
+];
+
+const GUNLUK_IPUCLARI = [
+  "Günde en az 8 bardak su içmeye çalışın. Su metabolizmanızı hızlandırır.",
+  "Öğünlerinizi yavaş yiyin ve her lokmayı 20 kez çiğneyin; bu tokluk hissini artırır.",
+  "Uyumadan 2-3 saat önce yemek yemekten kaçının.",
+  "Tabağınızın yarısını sebze, çeyreğini protein, çeyreğini tahıllarla doldurun.",
+  "Sabah kahvaltısını atlamamaya özen gösterin; güne enerjiyle başlarsınız.",
+  "Stres sizi aşırı yemeye yönlendiriyorsa derin nefes egzersizi yapın.",
+  "Uyku düzeninize dikkat edin; az uyku iştah artırıcı hormonu yükseltir.",
+  "Yemek yerken ekrana bakmayın; farkında yeme tokluk hissini artırır.",
+  "Evde sağlıklı atıştırmalıklar bulundurun; açlıkta sağlıksız seçim yapmazsınız.",
+  "Kırmızı et yerine haftada 2 kez balık tüketin.",
+  "Şekerli içecekler yerine maden suyu veya bitki çayı tercih edin.",
+  "Tabağınızı küçültün; porsiyonlarınız otomatik olarak azalır.",
+  "Her öğünde protein tüketin; kas kütlenizi korur ve tokluk sağlar.",
+  "Meyve suyunu azaltın, meyvenin kendisini yiyin; lif değerini korursunuz.",
+  "Haftada en az 150 dakika orta yoğunlukta egzersiz hedefleyin.",
+  "Asansör yerine merdiven, araba yerine yürüyüş tercih edin.",
+  "Zeytinyağı, avokado ve ceviz gibi sağlıklı yağları tüketin.",
+  "Hazır ve işlenmiş gıdaları olabildiğince azaltın.",
+  "Beyaz ekmek yerine tam tahıllı ekmek tercih edin.",
+  "Tuz tüketiminizi günde 5 gramın altında tutmaya çalışın.",
+  "Yeşil çay metabolizma hızlandırıcı etkileri ile bilinir; günde 2 fincan için.",
+  "Protein ağırlıklı bir kahvaltı gün boyu daha az yemenizi sağlar.",
+  "Kendinizi ödüllendirin; ama yiyecekle değil, keyif veren aktivitelerle.",
+  "Yürüyüş yaparken müzik ya da podcast dinleyin; zaman daha hızlı geçer.",
+  "Sosyal yemeklerde önce salata ve çorba ile başlayın; ana yemekte az yersiniz.",
+  "Karanlık çikolata (% 70+) küçük miktarda tatlı ihtiyacınızı giderebilir.",
+  "Vücudunuzu kıyaslamayın; kendi dünkü halinizle yarışın.",
+  "Atladığınız öğünü bir sonrakinde telafi etmeye çalışmayın.",
+  "Yemeklerinizi planlayın; planla gidilen marketten sağlıklı çıkılır.",
+  "Yeterli D vitamini alın; güneş ışığı veya takviye ile.",
+  "Bağırsak sağlığı için probiyotik içeren yoğurt veya kefir tüketin.",
+  "Alkol tüketiminizi sınırlayın; boş kalori kaynağıdır.",
+  "Aralıklı oruç (16/8) yöntemi birçok kişi için işe yarayabilir.",
+  "Beslenme günlüğü tutun; ne yediğinizin farkında olmak değişimi başlatır."
+];
+
+const ATISTIRMALIK_ONERILERI = [
+  {
+    ad: "Badem",
+    kategori: "protein",
+    kalori: 164,
+    porsiyon: "30g (yaklaşık 23 adet)",
+    fayda: "Kalp dostu yağlar, E vitamini ve magnezyum içerir. Tokluk hissi verir.",
+    emoji: "🌰"
+  },
+  {
+    ad: "Elma",
+    kategori: "meyve",
+    kalori: 52,
+    porsiyon: "1 orta boy (182g)",
+    fayda: "Lif ve C vitamini zengini; sindirim sistemini destekler.",
+    emoji: "🍎"
+  },
+  {
+    ad: "Yoğurt (sade, az yağlı)",
+    kategori: "protein",
+    kalori: 100,
+    porsiyon: "200g",
+    fayda: "Probiyotik içerir, kemik ve bağırsak sağlığını destekler.",
+    emoji: "🥛"
+  },
+  {
+    ad: "Havuç + Humus",
+    kategori: "tahil",
+    kalori: 120,
+    porsiyon: "5 havuç + 2 yemek kaşığı humus",
+    fayda: "Beta-karoten ve bitkisel protein kombinasyonu.",
+    emoji: "🥕"
+  },
+  {
+    ad: "Muz",
+    kategori: "meyve",
+    kalori: 89,
+    porsiyon: "1 orta boy (118g)",
+    fayda: "Potasyum zengini, enerji verir, sinir sistemini destekler.",
+    emoji: "🍌"
+  },
+  {
+    ad: "Tam buğday galeta",
+    kategori: "tahil",
+    kalori: 70,
+    porsiyon: "3 adet",
+    fayda: "Kompleks karbonhidrat içerir, uzun süre tok tutar.",
+    emoji: "🍪"
+  },
+  {
+    ad: "Ceviz",
+    kategori: "protein",
+    kalori: 185,
+    porsiyon: "28g (7 adet yarım ceviz)",
+    fayda: "Omega-3 yağ asidi açısından en zengin kuru yemiş.",
+    emoji: "🌿"
+  },
+  {
+    ad: "Çilek",
+    kategori: "meyve",
+    kalori: 32,
+    porsiyon: "100g",
+    fayda: "Düşük kalorili, antioksidan zengini, C vitamini içerir.",
+    emoji: "🍓"
+  },
+  {
+    ad: "Haşlanmış yumurta",
+    kategori: "protein",
+    kalori: 68,
+    porsiyon: "1 adet",
+    fayda: "Yüksek kaliteli protein ve B12 vitamini kaynağı.",
+    emoji: "🥚"
+  },
+  {
+    ad: "Karpuz",
+    kategori: "meyve",
+    kalori: 30,
+    porsiyon: "150g",
+    fayda: "% 92 su içerir, serinletici ve düşük kalorili.",
+    emoji: "🍉"
+  },
+  {
+    ad: "Chia tohumlu yoğurt",
+    kategori: "tahil",
+    kalori: 130,
+    porsiyon: "150g yoğurt + 1 tatlı kaşığı chia",
+    fayda: "Omega-3, lif ve kalsiyum açısından zengin.",
+    emoji: "🫙"
+  },
+  {
+    ad: "Yeşil çay",
+    kategori: "içecek",
+    kalori: 2,
+    porsiyon: "1 fincan (240ml)",
+    fayda: "Antioksidan ve hafif kafein içerir, metabolizmayı destekler.",
+    emoji: "🍵"
+  },
+  {
+    ad: "Kefir",
+    kategori: "içecek",
+    kalori: 60,
+    porsiyon: "150ml",
+    fayda: "Probiyotik açısından çok zengin, bağırsak florasını düzenler.",
+    emoji: "🥤"
+  },
+  {
+    ad: "Portakal",
+    kategori: "meyve",
+    kalori: 47,
+    porsiyon: "1 orta boy (131g)",
+    fayda: "C vitamini şampiyonu; bağışıklık sistemini güçlendirir.",
+    emoji: "🍊"
+  },
+  {
+    ad: "Fıstık ezmeli pirinç keki",
+    kategori: "tahil",
+    kalori: 80,
+    porsiyon: "1 adet kek + 1 tatlı kaşığı fıstık ezmesi",
+    fayda: "Düşük kalorili tahıl + sağlıklı yağ + protein kombinasyonu.",
+    emoji: "🍡"
+  },
+  {
+    ad: "Salatalık + beyaz peynir",
+    kategori: "protein",
+    kalori: 75,
+    porsiyon: "½ salatalık + 30g peynir",
+    fayda: "Kalsiyum ve protein içerir, çok düşük kalorili.",
+    emoji: "🥒"
+  },
+  {
+    ad: "Karanlık çikolata",
+    kategori: "meyve",
+    kalori: 170,
+    porsiyon: "30g (%70+ kakao)",
+    fayda: "Antioksidan flavonoidler içerir, tatlı krizini giderir.",
+    emoji: "🍫"
+  },
+  {
+    ad: "Maden suyu + limon",
+    kategori: "içecek",
+    kalori: 5,
+    porsiyon: "1 bardak (300ml) + ½ limon suyu",
+    fayda: "Sıfıra yakın kalori, C vitamini, serinletici.",
+    emoji: "🫧"
+  },
+  {
+    ad: "Yulaf ezmesi (sade)",
+    kategori: "tahil",
+    kalori: 150,
+    porsiyon: "40g kuru yulaf",
+    fayda: "Beta-glukan lifi kolesterolü düşürür, uzun süre tok tutar.",
+    emoji: "🥣"
+  },
+  {
+    ad: "Antep fıstığı",
+    kategori: "protein",
+    kalori: 159,
+    porsiyon: "28g (49 adet)",
+    fayda: "Yüksek protein, lif ve B6 vitamini içerir.",
+    emoji: "🟢"
+  }
+];
+
+const BESIN_BILGILERI = [
+  { ad: "Tavuk göğsü (ızgara)", kalori: 165, protein: 31, karbonhidrat: 0, yag: 3.6, kategori: "Et & Balık" },
+  { ad: "Somon (ızgara)", kalori: 208, protein: 20, karbonhidrat: 0, yag: 13, kategori: "Et & Balık" },
+  { ad: "Dana kıyma (% 10 yağ)", kalori: 215, protein: 26, karbonhidrat: 0, yag: 12, kategori: "Et & Balık" },
+  { ad: "Ton balığı (konserve, suyunda)", kalori: 116, protein: 26, karbonhidrat: 0, yag: 1, kategori: "Et & Balık" },
+  { ad: "Hindi göğsü", kalori: 135, protein: 30, karbonhidrat: 0, yag: 1, kategori: "Et & Balık" },
+  { ad: "Yumurta (haşlanmış)", kalori: 68, protein: 6, karbonhidrat: 0.6, yag: 4.8, kategori: "Yumurta & Süt" },
+  { ad: "Süt (tam yağlı)", kalori: 61, protein: 3.2, karbonhidrat: 4.8, yag: 3.3, kategori: "Yumurta & Süt" },
+  { ad: "Yoğurt (sade)", kalori: 59, protein: 3.5, karbonhidrat: 4.7, yag: 3.3, kategori: "Yumurta & Süt" },
+  { ad: "Beyaz peynir", kalori: 264, protein: 14, karbonhidrat: 4, yag: 21, kategori: "Yumurta & Süt" },
+  { ad: "Kaşar peyniri", kalori: 360, protein: 25, karbonhidrat: 1.3, yag: 28, kategori: "Yumurta & Süt" },
+  { ad: "Pirinç (pişmiş)", kalori: 130, protein: 2.7, karbonhidrat: 28, yag: 0.3, kategori: "Tahıl & Ekmek" },
+  { ad: "Makarna (pişmiş)", kalori: 158, protein: 6, karbonhidrat: 31, yag: 0.9, kategori: "Tahıl & Ekmek" },
+  { ad: "Tam buğday ekmek", kalori: 247, protein: 13, karbonhidrat: 41, yag: 3.4, kategori: "Tahıl & Ekmek" },
+  { ad: "Beyaz ekmek", kalori: 265, protein: 9, karbonhidrat: 49, yag: 3.2, kategori: "Tahıl & Ekmek" },
+  { ad: "Yulaf ezmesi (kuru)", kalori: 389, protein: 17, karbonhidrat: 66, yag: 7, kategori: "Tahıl & Ekmek" },
+  { ad: "Elma", kalori: 52, protein: 0.3, karbonhidrat: 14, yag: 0.2, kategori: "Meyve" },
+  { ad: "Muz", kalori: 89, protein: 1.1, karbonhidrat: 23, yag: 0.3, kategori: "Meyve" },
+  { ad: "Portakal", kalori: 47, protein: 0.9, karbonhidrat: 12, yag: 0.1, kategori: "Meyve" },
+  { ad: "Çilek", kalori: 32, protein: 0.7, karbonhidrat: 7.7, yag: 0.3, kategori: "Meyve" },
+  { ad: "Karpuz", kalori: 30, protein: 0.6, karbonhidrat: 7.6, yag: 0.2, kategori: "Meyve" },
+  { ad: "Üzüm", kalori: 69, protein: 0.7, karbonhidrat: 18, yag: 0.2, kategori: "Meyve" },
+  { ad: "Armut", kalori: 57, protein: 0.4, karbonhidrat: 15, yag: 0.1, kategori: "Meyve" },
+  { ad: "Avokado", kalori: 160, protein: 2, karbonhidrat: 9, yag: 15, kategori: "Meyve" },
+  { ad: "Ispanak (çiğ)", kalori: 23, protein: 2.9, karbonhidrat: 3.6, yag: 0.4, kategori: "Sebze" },
+  { ad: "Brokoli", kalori: 34, protein: 2.8, karbonhidrat: 6.6, yag: 0.4, kategori: "Sebze" },
+  { ad: "Havuç", kalori: 41, protein: 0.9, karbonhidrat: 10, yag: 0.2, kategori: "Sebze" },
+  { ad: "Domates", kalori: 18, protein: 0.9, karbonhidrat: 3.9, yag: 0.2, kategori: "Sebze" },
+  { ad: "Salatalık", kalori: 16, protein: 0.7, karbonhidrat: 3.6, yag: 0.1, kategori: "Sebze" },
+  { ad: "Kabak (pişmiş)", kalori: 16, protein: 1.2, karbonhidrat: 3.4, yag: 0.2, kategori: "Sebze" },
+  { ad: "Fasulye (pişmiş)", kalori: 127, protein: 8.7, karbonhidrat: 23, yag: 0.5, kategori: "Baklagil" },
+  { ad: "Mercimek (pişmiş)", kalori: 116, protein: 9, karbonhidrat: 20, yag: 0.4, kategori: "Baklagil" },
+  { ad: "Nohut (pişmiş)", kalori: 164, protein: 8.9, karbonhidrat: 27, yag: 2.6, kategori: "Baklagil" },
+  { ad: "Badem", kalori: 579, protein: 21, karbonhidrat: 22, yag: 50, kategori: "Kuruyemiş" },
+  { ad: "Ceviz", kalori: 654, protein: 15, karbonhidrat: 14, yag: 65, kategori: "Kuruyemiş" },
+  { ad: "Antep fıstığı", kalori: 562, protein: 20, karbonhidrat: 28, yag: 45, kategori: "Kuruyemiş" },
+  { ad: "Zeytinyağı", kalori: 884, protein: 0, karbonhidrat: 0, yag: 100, kategori: "Yağ & Sos" },
+  { ad: "Tereyağı", kalori: 717, protein: 0.9, karbonhidrat: 0.1, yag: 81, kategori: "Yağ & Sos" },
+  { ad: "Pirinç pilavı (yağlı)", kalori: 180, protein: 3.5, karbonhidrat: 35, yag: 4, kategori: "Hazır Yemek" },
+  { ad: "Mercimek çorbası", kalori: 80, protein: 5, karbonhidrat: 11, yag: 2, kategori: "Hazır Yemek" },
+  { ad: "Kuru fasulye (zeytinyağlı)", kalori: 120, protein: 7, karbonhidrat: 18, yag: 3, kategori: "Hazır Yemek" },
+  { ad: "Kahve (sade, siyah)", kalori: 2, protein: 0.3, karbonhidrat: 0, yag: 0, kategori: "İçecek" },
+  { ad: "Çay (siyah, şekersiz)", kalori: 1, protein: 0, karbonhidrat: 0.2, yag: 0, kategori: "İçecek" },
+  { ad: "Taze sıkılmış portakal suyu", kalori: 45, protein: 0.7, karbonhidrat: 10, yag: 0.2, kategori: "İçecek" }
+];
